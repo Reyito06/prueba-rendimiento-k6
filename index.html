@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API de Estudiantes - Prueba de Rendimiento</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .contenedor {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #123c69;
+        }
+
+        button {
+            background: #123c69;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e6091;
+        }
+
+        .estudiante {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        #resultado {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+        <h1>API de Estudiantes</h1>
+
+        <p>
+            Aplicación web para consultar los estudiantes
+            registrados en el servicio.
+        </p>
+
+        <button onclick="consultarAPI()">
+            Consultar estudiantes
+        </button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        async function consultarAPI() {
+            const resultado = document.getElementById("resultado");
+
+            resultado.innerHTML = "Consultando información...";
+
+            try {
+                const respuesta = await fetch(
+                    "http://localhost:3000/api/estudiantes"
+                );
+
+                if (!respuesta.ok) {
+                    throw new Error("Error HTTP: " + respuesta.status);
+                }
+
+                const datos = await respuesta.json();
+
+                resultado.innerHTML = "<h2>Lista de estudiantes</h2>";
+
+                datos.estudiantes.forEach(estudiante => {
+                    resultado.innerHTML +=
+                        "<div class='estudiante'>" +
+                        "<strong>ID:</strong> " + estudiante.id +
+                        " - <strong>Nombre:</strong> " + estudiante.nombre +
+                        "</div>";
+                });
+
+            } catch (error) {
+                resultado.innerHTML =
+                    "No se pudo conectar con la API. " +
+                    "Verifique que server.js esté ejecutándose.";
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+
+
+Guárdalo como index.html
